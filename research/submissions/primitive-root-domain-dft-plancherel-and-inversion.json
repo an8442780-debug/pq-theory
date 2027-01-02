@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Exact DFT orthogonality, Plancherel identity, inversion, and cyclic-shift modulation on primitiveRootDomain",
+  "claim": "Proves over every integral domain F and primitive n-th root of unity omega on ArkLib's ReedSolomon.primitiveRootDomain (0 prior hits): (1) exact root-of-unity sum dichotomy sum_i (omega^i)^k = n if n | k else 0; (2) division-free Plancherel/Parseval inner-product identity sum_i p(omega^i) * q((omega^i)^(n-1)) = n * sum_j p_j * q_j for all deg(p), deg(q) < n; (3) exact inverse DFT coefficient recovery sum_i p(omega^i) * (omega^i)^(j*(n-1)) = n * p_j; and (4) exact cyclic-shift modulation multiplying evaluations by (omega^i)^r.",
+  "novelty": "First formalization of the complete division-free DFT orthogonality, Plancherel identity, inverse coefficient recovery, and cyclic-shift equivariance directly on ArkLib.Data.CodingTheory.ReedSolomon.primitiveRootDomain.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464/ArkLib/Data/CodingTheory/ReedSolomon/PrimitiveRootDomain.lean",
+      "relationship": "Defines primitiveRootDomain as an embedding Fin n ↪ M; we prove full DFT orthogonality, Plancherel identity, inverse transform, and cyclic-shift modulation over arbitrary integral domains."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research",
+      "relationship": "Zero overlap with existing PRs (0 hits on PrimitiveRootDomain)."
+    },
+    {
+      "reference": "https://lean-lang.org/",
+      "relationship": "Formalized in pinned Lean 4.36.0."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon multiplicative-subgroup FFT/DFT evaluation domain algebra.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464/ArkLib/Data/CodingTheory/ReedSolomon/PrimitiveRootDomain.lean",
+        "title": "ArkLib PrimitiveRootDomain.lean",
+        "authors": [
+          "ArkLib Contributors"
+        ],
+        "relationship": "Defines ReedSolomon.primitiveRootDomain.",
+        "priority_evidence": "Pinned ArkLib commit 08dd9464 in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Combines geometric-series cancellation over integral domains with modular index bijection to derive division-free Plancherel, coefficient inversion, and cyclic-shift modulation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/primitive-root-domain-dft-plancherel-and-inversion.json",
+    "reproduce": "open-agent check research/submissions/primitive-root-domain-dft-plancherel-and-inversion.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xdFe22784E10dD65Abd40F4f82C619D360bff5467",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtPrimitiveRootDomainDFT.result on ReedSolomon.primitiveRootDomain."
+  },
+  "limitations": "Covers arbitrary integral domains F and positive order n; dividing by n additionally requires (n : F) != 0."
+}
